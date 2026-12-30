@@ -31,3 +31,8 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+.gradle-home/
+*.idsig
+*.bak
+*.p12
