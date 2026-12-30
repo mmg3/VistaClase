@@ -12,7 +12,7 @@ Vista Clase muestra qué aplicaciones estuvieron en primer plano y a qué hora. 
 
 ## Configuración y privacidad
 
-Por defecto, el informe permanece en el teléfono. La aplicación consulta el historial de Android al abrirse, sin servicio permanente ni permiso de Internet. Explica qué datos se consultan a la persona que usa el dispositivo.
+Por defecto, el informe permanece en el teléfono. La aplicación consulta el historial de Android al abrirse, sin servicio permanente. Usa Internet para consultar y descargar actualizaciones de GitHub. Explica qué datos se consultan a la persona que usa el dispositivo.
 
 - **Contraseña familiar** protege los ajustes y la acción de compartir. El historial sigue visible. Para cambiarla, escribe al menos diez caracteres y repite la clave. Para conservarla, deja ambos campos vacíos.
 - **Correo** abre un borrador en el cliente instalado. Guarda el campo vacío para desactivar esta opción.
@@ -36,3 +36,12 @@ Las APK se generan en app/build/outputs/apk. Para distribuir una actualización,
 El código Kotlin está en [Main.kt](app/src/main/java/familia/vista/clase/Main.kt), [Log.kt](app/src/main/java/familia/vista/clase/Log.kt) y [Options.kt](app/src/main/java/familia/vista/clase/Options.kt).
 
 Si Android Lint falla al interpretar la plataforma 37.0, usa un SDK separado con la plataforma 36 y Build Tools 37.0.0. Selecciona ese SDK en Android Studio o configura sdk.dir en local.properties sin subir ese archivo.
+
+
+## Inicio y actualizaciones
+
+Desde 1.3.0 abre la app una vez después de instalarla y permite las notificaciones. Al reiniciar Android se activa un receptor que muestra un aviso. Tócalo para abrir Vista Clase. Si bloqueas los avisos o fuerzas la detención, es posible que el aviso no aparezca.
+
+Cada nueva apertura consulta el último release público de mmg3/VistaClase. También puedes pulsar Buscar actualizaciones. La consulta no incluye tu historial. La aplicación descarga VistaClase.apk, comprueba su paquete, versión y certificado y ofrece abrir el instalador. Android puede pedir permiso para instalar desde esta fuente y confirmación final. Con el repositorio privado, instala manualmente desde Releases.
+
+Para publicar usa la etiqueta vX.Y.Z, el mismo versionName sin la v, un versionCode superior y la firma original.

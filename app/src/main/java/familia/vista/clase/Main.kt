@@ -39,7 +39,8 @@ class Main : Activity() {
         out.putInt("day",offset)
         super.onSaveInstanceState(out)
     }
-    override fun onResume() { super.onResume(); draw() }
+    private val updates by lazy { Updates(this) }
+    override fun onResume() { super.onResume(); draw(); updates.check() }
     override fun onPause() { generation++; super.onPause() }
 
     private fun label(value: String, size: Float = 16f) = TextView(this).apply {
@@ -71,6 +72,9 @@ class Main : Activity() {
         button("Siguiente",nav) { if (offset > 0) { offset--; draw() } }
         button("Configuración") { settings.open { draw() } }
         label(settings.status())
+        button("Buscar actualizaciones") { updates.check(true) }
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != 0)
+            button("Permitir aviso al reiniciar") { requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),42) }
         button("Acceso a datos de uso") {
             try { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
             catch (_: ActivityNotFoundException) { label("Busca Acceso de uso en Ajustes.") }
