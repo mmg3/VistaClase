@@ -1,5 +1,9 @@
 # Vista Clase
 
+Escanea el QR con la cámara del teléfono para descargar la última versión estable de Android. Si ya estás en el teléfono, toca la imagen o el enlace.
+
+<a href="https://github.com/mmg3/VistaClase/releases/latest/download/VistaClase.apk"><img src="docs/android.png" width="280" alt="Descargar Vista Clase para Android"></a>
+
 [Descargar la APK firmada para Android](https://github.com/mmg3/VistaClase/releases/latest/download/VistaClase.apk)
 
 Vista Clase muestra qué aplicaciones estuvieron en primer plano y a qué hora. Permite consultar hoy y los seis días anteriores sin configurar horarios. La cronología separa los cambios de aplicación de los eventos de pantalla.
@@ -45,3 +49,5 @@ Desde 1.3.0 abre la app una vez después de instalarla y permite las notificacio
 Cada nueva apertura consulta el último release público de mmg3/VistaClase. También puedes pulsar Buscar actualizaciones. La consulta no incluye tu historial. La aplicación descarga VistaClase.apk, comprueba su paquete, versión y certificado y ofrece abrir el instalador. Android puede pedir permiso para instalar desde esta fuente y confirmación final. Con el repositorio privado, instala manualmente desde Releases.
 
 Para publicar usa la etiqueta vX.Y.Z, el mismo versionName sin la v, un versionCode superior y la firma original.
+
+Al publicar una versión estable, GitHub Actions regenera el QR con el número de versión y verifica su lectura. Adjunta VistaClase.apk antes de publicar el release. Puedes repetir el proceso desde Actions → Actualizar QR de Android. Los QR impresos siguen apuntando a la última APK.
