@@ -16,13 +16,25 @@ Vista Clase muestra qué aplicaciones estuvieron en primer plano y a qué hora. 
 
 ## Configuración y privacidad
 
-Por defecto, el informe permanece en el teléfono. La aplicación consulta el historial de Android al abrirse, sin servicio permanente. Usa Internet para consultar y descargar actualizaciones de GitHub. Explica qué datos se consultan a la persona que usa el dispositivo.
+Los informes diarios están desactivados al instalar o actualizar desde 1.3. La consulta de actualizaciones usa GitHub. Para activar los informes explica primero qué se comparte y con quién. Autoriza las notificaciones y el acceso de uso.
 
-- **Contraseña familiar** protege los ajustes y la acción de compartir. El historial sigue visible. Para cambiarla, escribe al menos diez caracteres y repite la clave. Para conservarla, deja ambos campos vacíos.
-- **Correo** abre un borrador en el cliente instalado. Guarda el campo vacío para desactivar esta opción.
-- **Telegram** abre la aplicación oficial para elegir el destinatario. No requiere un bot.
+### 1. Informes diarios
 
-Revisa el resumen antes de compartirlo. Incluye la fecha, las aplicaciones y los tiempos estimados. La cronología detallada permanece local. La app no lee mensajes, páginas web ni pulsaciones.
+En Configuración elige un canal y una hora local. El primer informe corresponde a ayer y puede salir al guardar si ya pasó la hora. Incluye aplicaciones, duración estimada y cronología de pantalla y uso. Comprueba el destino antes de autorizar. Los datos pasan por el proveedor elegido y las copias enviadas no se eliminan automáticamente.
+
+- **Telegram**. Crea un bot exclusivo con [BotFather](https://t.me/BotFather), abre un chat privado con él y envíale un mensaje. Identifica el valor message.chat.id de ese mensaje mediante getUpdates de la API del bot en un cliente de confianza. Introduce el ID numérico y el token del bot. Recibirás un archivo TXT.
+- **Correo**. Configura un dominio en [Resend](https://resend.com/), crea una clave API con permiso de solo envío para ese dominio y escribe el destinatario y el remitente verificado. El informe llega en el cuerpo del correo. No introduzcas tu contraseña de correo.
+- **Desactivados**. Guarda para cancelar la tarea y retirar del dispositivo la credencial guardada. Un envío ya iniciado podría completarse.
+
+Vista Clase cifra la credencial con Android Keystore. El teléfono muestra un aviso y el último envío aceptado por el proveedor. Esto no garantiza la recepción. Si bloqueas las notificaciones, se suspenden los envíos. WorkManager comprueba la hora aproximadamente cada 15 minutos cuando hay red, incluso tras cerrar normalmente la ventana. Android puede retrasar la tarea por ahorro de batería, y forzar la detención impide su ejecución hasta volver a abrir la app. Se reintentan errores y se recuperan hasta seis días anteriores si Android conserva los eventos. Un corte al confirmar el envío podría duplicar un informe.
+
+### 2. Compartir manualmente
+
+El correo abre un borrador y Telegram abre la aplicación oficial. Revisa el resumen antes de compartirlo. Este modo omite la cronología y no necesita un bot ni clave API.
+
+### 3. Contraseña familiar
+
+Clave opcional de Vista Clase para proteger los ajustes y el envío manual. El historial sigue visible. Usa al menos diez caracteres y repite la clave. Deja ambos campos vacíos para conservar la actual. No es una contraseña de Telegram ni del correo. La app no lee mensajes, páginas web ni pulsaciones.
 
 Android solo conserva eventos durante unos días. El uso en pantalla dividida, los intervalos sin datos y las diferencias entre fabricantes pueden afectar las estimaciones. Una pantalla encendida no demuestra que alguien estuviera usando el teléfono.
 
